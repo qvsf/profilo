@@ -535,17 +535,6 @@ function q127Core(
     }
   }
 
-  if (q119jfiei === "Telegram") {
-    const qiefjr =
-      q128jfiei.match(
-        /t\.me\/([q148jfiei-zA-Z0-9q151jfiei]+)/
-      );
-
-    if (qiefjr) {
-      return `tg://resolve?domain=${qiefjr[1]}`;
-    }
-  }
-
   if (q119jfiei === "Roblox") {
     const qiefjr =
       q128jfiei.match(/\/users\/(\d+)/);
