@@ -28,6 +28,49 @@ const femboyCore = blorboquery("#fadeText1");
 const jfjieCore = blorboquery("#fadeText2");
 const rizzCore = blorboquery("#card");
 const xjfxCore = blorboquery("#backgroundVideo");
+
+let desiredAudioVolume = 1;
+let audioFadeFactor = 1;
+let audioFadeInStartedAt = 0;
+const audioFadeInDuration = 1800;
+const audioFadeOutDuration = 3;
+
+function startAudioFadeIn() {
+  audioFadeFactor = 0;
+  audioFadeInStartedAt = performance.now();
+  if (xjfxCore) xjfxCore.volume = 0;
+
+  const step = now => {
+    if (!xjfxCore || !audioFadeInStartedAt) return;
+    const progress = Math.min(1, (now - audioFadeInStartedAt) / audioFadeInDuration);
+    audioFadeFactor = progress;
+    xjfxCore.volume = desiredAudioVolume * audioFadeFactor;
+    if (progress < 1) {
+      requestAnimationFrame(step);
+    } else {
+      audioFadeInStartedAt = 0;
+      audioFadeFactor = 1;
+    }
+  };
+  requestAnimationFrame(step);
+}
+
+if (xjfxCore) {
+  xjfxCore.addEventListener("timeupdate", () => {
+    if (audioFadeInStartedAt) return;
+    const remaining = xjfxCore.duration - xjfxCore.currentTime;
+    audioFadeFactor = Number.isFinite(remaining) && remaining <= audioFadeOutDuration
+      ? Math.max(0, Math.min(1, remaining / audioFadeOutDuration))
+      : 1;
+    xjfxCore.volume = desiredAudioVolume * audioFadeFactor;
+  });
+  xjfxCore.addEventListener("ended", () => {
+    xjfxCore.currentTime = 0;
+    startAudioFadeIn();
+    xjfxCore.play().catch(() => {});
+  });
+}
+
 const musicCard = blorboquery("#musicCard");
 const musicSeekSlider = blorboquery("#musicSeekSlider");
 const musicCurrentTime = blorboquery("#musicCurrentTime");
@@ -258,7 +301,8 @@ function q123Core() {
         try {
           xjfxCore.preload = "auto";
           xjfxCore.muted = false;
-          xjfxCore.volume = fjrCore ? Number(fjrCore.value) : 1;
+          desiredAudioVolume = fjrCore ? Number(fjrCore.value) : 1;
+          startAudioFadeIn();
 
           if (xjfxCore.readyState >= 1) {
             xjfxCore.currentTime = 0;
@@ -433,8 +477,8 @@ if (fjrCore && xjfxCore) {
   fjrCore.addEventListener(
     "input",
     () => {
-      xjfxCore.volume =
-        Number(fjrCore.value);
+      desiredAudioVolume = Number(fjrCore.value);
+      xjfxCore.volume = desiredAudioVolume * audioFadeFactor;
     }
   );
 }
