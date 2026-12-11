@@ -3191,7 +3191,7 @@ html, body { font-family: Tahoma, Verdana, Arial, sans-serif !important; }
 
 </div>
 
-<script src="./script.js?v=20261211f"></script>
+<script src="./script.js?v=20261211g"></script>
 <script>
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -3294,6 +3294,40 @@ window.setProfileEffect=renderEffect;
 
 
 
+
+
+<script>
+/* Independent loader failsafe: reveal the profile even if the legacy intro script errors. */
+(function () {
+  function revealProfile() {
+    const intro = document.getElementById("intro");
+    const profile = document.getElementById("card");
+    const music = document.querySelector(".music-card");
+    const name = document.getElementById("profileName");
+    if (name) name.textContent = "risk";
+    if (intro) {
+      intro.classList.add("hidden");
+      intro.style.setProperty("display", "none", "important");
+      intro.setAttribute("aria-hidden", "true");
+    }
+    [profile, music].forEach((el) => {
+      if (!el) return;
+      el.inert = false;
+      el.classList.add("visible");
+      el.style.setProperty("opacity", "1", "important");
+      el.style.setProperty("visibility", "visible", "important");
+      el.style.setProperty("transform", "none", "important");
+    });
+    document.documentElement.classList.add("profile-ready");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => setTimeout(revealProfile, 900), { once: true });
+  } else {
+    setTimeout(revealProfile, 900);
+  }
+  window.addEventListener("pageshow", () => setTimeout(revealProfile, 1200));
+})();
+</script>
 
 </body>
 </html>
