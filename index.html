@@ -2683,6 +2683,37 @@ html, body { background:#000 !important; }
   .xp-tray { flex-basis:68px !important; padding:0 5px !important; }
 }
 
+
+/* Final layout correction */
+html, body { background:#164f9b !important; color:#173c70 !important; }
+body { padding-bottom:0 !important; }
+.bg { background:linear-gradient(180deg,#0b62c7 0%,#287bd1 45%,#164b91 100%) !important; }
+.shade, .grain { display:none !important; }
+.site-layout { padding-bottom:24px !important; }
+.site-layout .card, .connections-section { background:#ece9d8 !important; }
+.site-layout .card { border:1px solid #0b459f !important; }
+.connections-section { border-top:1px solid #fff !important; }
+.music-card { display:none !important; }
+.xp-taskbar { display:none !important; }
+.xp-titlebar {
+  position:fixed !important; top:0 !important; right:0 !important; left:auto !important;
+  z-index:45000 !important; width:48px !important; height:42px !important;
+  padding:0 !important; margin:0 !important; display:flex !important;
+  align-items:stretch !important; justify-content:stretch !important;
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+}
+.xp-title-icon, .xp-window-title, .xp-window-controls { display:none !important; }
+.xp-close-only {
+  display:grid !important; place-items:center !important; width:48px !important; height:42px !important;
+  padding:0 !important; margin:0 !important; border:1px solid #fff !important;
+  background:linear-gradient(180deg,#f18b91 0%,#e0444b 45%,#bd1724 100%) !important;
+  color:#fff !important; font: bold 27px Tahoma,Verdana,sans-serif !important;
+  line-height:1 !important; text-shadow:1px 1px #7b1018 !important;
+  box-shadow:inset 1px 1px rgba(255,255,255,.55),0 1px 3px rgba(0,0,0,.3) !important;
+  cursor:pointer !important;
+}
+.connections-section .link-github .link-text { color:#173c70 !important; }
+
 </style>
 
   <meta name="theme-color" content="#000000">
@@ -2732,10 +2763,8 @@ html, body { background:#000 !important; }
 </div>
 
 <div class="site-layout">
-  <div class="xp-titlebar">
-    <span class="xp-title-icon">▣</span>
-    <span class="xp-window-title">risk</span>
-    <span class="xp-window-controls"><i>_</i><i>□</i><i>×</i></span>
+  <div class="xp-titlebar" aria-label="Window controls">
+    <button type="button" class="xp-close-only" id="siteCloseButton" aria-label="Close site" title="Close">×</button>
   </div>
 <div class="card-wrapper">
   <main class="card " id="card" style="--app-y:0px;--icon-y:0px">
@@ -2765,15 +2794,6 @@ html, body { background:#000 !important; }
   </main>
 </div>
 
-  <section class="music-card" id="musicCard" aria-label="Audio player" inert>
-    <div class="music-content">
-      <div class="volume-control" id="volumeControlSection">
-        <span class="volume-icon" aria-hidden="true">♪</span>
-        <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
-      </div>
-    </div>
-  </section>
-
   <section class="connections-section" id="connections" aria-label="Connections">
     <h2 class="connections-title">Connections</h2>
       <div class="socials-window-icons">
@@ -2793,18 +2813,7 @@ html, body { background:#000 !important; }
   </section>
 </div>
 
-<div class="xp-taskbar" role="navigation" aria-label="Windows XP taskbar">
-  <div class="xp-start" aria-label="Start">
-    <svg class="xp-windows-logo" viewBox="0 0 48 48" aria-hidden="true">
-      <path fill="#f25022" d="M3 9 21 6v16H3z"/>
-      <path fill="#7fba00" d="m24 5.5 21-3v19.5H24z"/>
-      <path fill="#00a4ef" d="M3 25h18v17L3 39z"/>
-      <path fill="#ffb900" d="m24 25 21-.1V46l-21-3z"/>
-    </svg><b>start</b>
-  </div>
-  <div class="xp-quick-launch" aria-label="Quick Launch"><span class="xp-show-desktop" title="Show desktop"></span><span class="xp-ie-icon" title="Internet Explorer">e</span></div>
-  <div class="xp-taskbar-app" aria-current="page"><span class="xp-app-icon">▣</span><span>risk</span></div>
-  <div class="xp-tray"><time id="taskbarClock" aria-label="Current local time">--:--</time></div>
+
 </div>
 
 <div class="gh-modal" id="ghModal">
@@ -3120,7 +3129,7 @@ html, body { background:#000 !important; }
 
 </div>
 
-<script src="./script.js?v=20261211d"></script>
+<script src="./script.js?v=20261211e"></script>
 <script>
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -3222,16 +3231,17 @@ window.setProfileEffect=renderEffect;
 </script>
 
 
+
 <script>
 (() => {
-  const clock = document.getElementById("taskbarClock");
-  if (!clock) return;
-  const formatter = new Intl.DateTimeFormat("it-IT", {
-    timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  const close = document.getElementById("siteCloseButton");
+  if (!close) return;
+  close.addEventListener("click", () => {
+    window.close();
+    setTimeout(() => {
+      if (!window.closed) window.location.replace("about:blank");
+    }, 120);
   });
-  const updateClock = () => { clock.textContent = formatter.format(new Date()); };
-  updateClock();
-  setInterval(updateClock, 1000);
 })();
 </script>
 
