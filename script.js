@@ -194,7 +194,7 @@ function q116Core() {
   jfjvbe = true;
   setTimeout(() => {
     if (!xqjfjf) q123Core();
-  }, 1100);
+  }, 2200);
 }
 
 function q117Core() {
