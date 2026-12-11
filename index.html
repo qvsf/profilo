@@ -2900,6 +2900,43 @@ body { padding:0 0 0 !important; overflow-x:hidden !important; }
   color:#fff !important;
 }
 
+
+/* Remove remaining cream XP palette from social/profile pop-up windows. */
+.gh-card, .dc-card, .tg-card, .rbx-card, .confirm-box,
+.gh-modal .gh-card, .dc-modal .dc-card, .tg-modal .tg-card, .rbx-modal .rbx-card {
+  background:linear-gradient(145deg,#174d8e 0%,#10396f 58%,#0b2b56 100%) !important;
+  color:#edf5ff !important;
+  border:2px solid #5b94d2 !important;
+  box-shadow:inset 1px 1px rgba(255,255,255,.16),0 5px 16px rgba(0,0,0,.32) !important;
+}
+.gh-modal, .dc-modal, .tg-modal, .rbx-modal, .confirm-overlay {
+  background:rgba(3,17,40,.82) !important;
+  backdrop-filter:blur(5px) !important;
+  -webkit-backdrop-filter:blur(5px) !important;
+}
+.gh-card h1, .gh-card h2, .gh-card p,
+.dc-card h1, .dc-card h2, .dc-card p,
+.tg-card h1, .tg-card h2, .tg-card p,
+.rbx-card h1, .rbx-card h2, .rbx-card p,
+.gh-username, .gh-name, .dc-modal-username, .tg-modal-username,
+.rbx-modal-username, .dc-modal-status-text, .tg-modal-status-text,
+.rbx-modal-status-text, .gh-stat, .gh-stat-label, .gh-stat-value {
+  color:#edf5ff !important;
+}
+.gh-modal button, .dc-modal button, .tg-modal button, .rbx-modal button,
+.confirm-actions button {
+  color:#fff !important;
+  background:linear-gradient(180deg,#3985d4 0%,#205c9f 100%) !important;
+  border:2px outset #78a8d7 !important;
+  box-shadow:inset 1px 1px rgba(255,255,255,.16) !important;
+}
+.gh-modal-close, .dc-modal-close, .tg-modal-close, .rbx-modal-close,
+.pfp-viewer-close {
+  color:#fff !important;
+  background:linear-gradient(180deg,#3985d4,#174b86) !important;
+  border:1px solid #78a8d7 !important;
+}
+
 </style>
 
   <meta name="theme-color" content="#1553a8">
