@@ -175,7 +175,7 @@ window.addEventListener("pageshow", () => {
 
 
 
-const jefjri = "click anywhere to enter";
+const jefjri = "loading";
 
 let fifjei = 0;
 let xqjfjf = false;
@@ -220,46 +220,17 @@ function q117Core() {
 
   
   jfjvbe = true;
+  setTimeout(() => {
+    if (!xqjfjf) q123Core();
+  }, 450);
 }
 
-function q118Core(q119jfiei, q120jfiei) {
-  if (!vbnCore) {
-    if (q120jfiei) {
-      q120jfiei();
-    }
-
-    return;
+function q118Core(text, callback) {
+  if (vbnCore) {
+    vbnCore.textContent = text || "risk";
+    vbnCore.classList.remove("typing-active");
   }
-
-  let qirjfj = 0;
-
-  vbnCore.classList.add(
-    "typing-active"
-  );
-
-  function q121Core() {
-    if (qirjfj <= q119jfiei.length) {
-      vbnCore.textContent =
-        q119jfiei.substring(0, qirjfj++);
-
-      setTimeout(
-        q121Core,
-        110 + Math.random() * 60
-      );
-
-      return;
-    }
-
-    vbnCore.classList.remove(
-      "typing-active"
-    );
-
-    if (q120jfiei) {
-      q120jfiei();
-    }
-  }
-
-  q121Core();
+  if (callback) callback();
 }
 
 function q122Core() {
