@@ -2604,6 +2604,85 @@ body { scroll-padding-top: 0 !important; }
 .gh-stat, .dc-activity-box, .rbx-section, .tg-section { border-radius: 8px !important; }
 .site-layout .card { border-radius: 9px !important; }
 
+
+/* Final correction pass: hard-square UI, black desktop, authentic XP-style taskbar */
+html, body { background:#000 !important; }
+.bg { background:#000 !important; }
+.shade, .grain { display:none !important; }
+.scroll-socials-cue, .scroll-socials-arrow { display:none !important; }
+* { border-radius:0 !important; }
+.xp-start { border-radius:0 16px 16px 0 !important; }
+.site-layout, .site-layout .card, .music-card, .connections-section,
+.connections-section .link, .gh-card, .dc-card, .tg-card, .rbx-card,
+.confirm-box, .gh-stat, .dc-activity-box, .rbx-section, .tg-section,
+.avatar, .avatar img, [class*="avatar"], [class*="avatar"] img,
+#pfpViewerImage, .dc-activity-icon { border-radius:0 !important; }
+.avatar, .avatar img, .gh-avatar-wrap, .gh-avatar-img, .dc-avatar-wrap,
+.dc-avatar, .dc-avatar-img, .tg-avatar-wrap, .tg-avatar, .tg-avatar-img,
+.rbx-avatar-wrap, .rbx-avatar, .rbx-avatar-img, #pfpViewerImage {
+  aspect-ratio:1 / 1 !important; object-fit:cover !important;
+}
+.connections-section .icon-wrapper img,
+.connections-section .icon-wrapper svg,
+.connections-section .icon-wrapper svg path {
+  filter:brightness(0) !important; color:#000 !important; fill:#000 !important;
+}
+.connections-section .link-github .link-text { color:#173c70 !important; }
+.xp-taskbar {
+  position:fixed !important; z-index:40000 !important; inset:auto 0 0 0 !important;
+  height:30px !important; padding:0 0 0 0 !important; gap:0 !important;
+  display:flex !important; align-items:stretch !important;
+  background:linear-gradient(to bottom,#245edb 0%,#1d50c7 4%,#1747b9 48%,#1643b5 52%,#245edb 100%) !important;
+  border-top:1px solid #6da5ff !important;
+  box-shadow:0 -1px 3px rgba(0,0,0,.45) !important;
+  font:11px Tahoma,Verdana,sans-serif !important;
+}
+.xp-start {
+  flex:0 0 112px !important; height:30px !important; min-width:112px !important;
+  margin:0 8px 0 0 !important; padding:0 12px 0 8px !important;
+  display:flex !important; align-items:center !important; gap:7px !important;
+  background:linear-gradient(to bottom,#6fc34a 0%,#4eaa2d 45%,#32851e 100%) !important;
+  border:1px solid #246b17 !important; border-top:0 !important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.55),2px 0 3px rgba(0,0,0,.35) !important;
+  color:#fff !important; text-shadow:1px 1px 1px #245d19 !important;
+}
+.xp-windows-logo { width:22px !important; height:22px !important; flex:0 0 22px !important; }
+.xp-start b { font:bold italic 17px Tahoma,Verdana,sans-serif !important; }
+.xp-quick-launch {
+  height:24px !important; flex:0 0 auto !important; display:flex !important;
+  align-items:center !important; gap:9px !important; padding:0 9px !important;
+  border-left:1px solid rgba(0,0,0,.28) !important;
+  border-right:1px solid rgba(255,255,255,.18) !important;
+}
+.xp-show-desktop { width:15px;height:15px;display:block;border:1px solid #d6e5f7;background:linear-gradient(135deg,#d9efff 0 45%,#4a8dd8 46% 100%);box-shadow:1px 1px 1px #092b70; }
+.xp-ie-icon { width:17px;height:17px;display:grid;place-items:center;border:1px solid #e6f4ff;border-radius:50% !important;color:#087ac2;background:radial-gradient(circle at 35% 30%,#fff 0 15%,#79d7ff 16% 38%,#1677c7 39% 70%,#e5f6ff 71%);font:bold italic 15px Georgia;line-height:1; }
+.xp-taskbar-app {
+  align-self:center !important; height:24px !important; min-width:145px !important;
+  max-width:260px !important; flex:0 1 220px !important; margin-left:7px !important;
+  display:flex !important; align-items:center !important; gap:7px !important;
+  padding:0 9px !important; color:#fff !important; text-shadow:1px 1px #102e70 !important;
+  background:linear-gradient(to bottom,#17459d,#2866c8 45%,#16459f) !important;
+  border:1px solid #123982 !important; border-top-color:#0b2f80 !important;
+  box-shadow:inset 1px 1px rgba(255,255,255,.22),1px 1px rgba(0,0,0,.25) !important;
+}
+.xp-app-icon { font-size:12px; }
+.xp-tray {
+  flex:0 0 92px !important; height:30px !important; margin-left:auto !important;
+  display:flex !important; align-items:center !important; justify-content:center !important;
+  padding:0 12px !important; color:#fff !important;
+  background:linear-gradient(to bottom,#1598e8,#0874cc 45%,#0861b5) !important;
+  border-left:1px solid #65b5f6 !important;
+  box-shadow:inset 1px 0 rgba(255,255,255,.2) !important;
+  font:11px Tahoma,Verdana,sans-serif !important; text-shadow:1px 1px #07518e !important;
+}
+#taskbarClock { font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media(max-width:520px) {
+  .xp-start { flex-basis:88px !important; min-width:88px !important; }
+  .xp-quick-launch { gap:5px !important; padding:0 5px !important; }
+  .xp-taskbar-app { min-width:0 !important; flex:1 1 auto !important; }
+  .xp-tray { flex-basis:68px !important; padding:0 5px !important; }
+}
+
 </style>
 
   <meta name="theme-color" content="#000000">
@@ -2686,10 +2765,6 @@ body { scroll-padding-top: 0 !important; }
   </main>
 </div>
 
-  <a class="scroll-socials-cue" href="#connections" aria-label="Scroll for socials">
-    <span>↓ &nbsp; Scroll down to view connections</span>
-  </a>
-
   <section class="music-card" id="musicCard" aria-label="Audio player" inert>
     <div class="music-content">
       <div class="volume-control" id="volumeControlSection">
@@ -2708,8 +2783,8 @@ body { scroll-padding-top: 0 !important; }
         <button type="button" class="link link-roblox item-visible" id="robloxLinkBtn" data-href="https://www.roblox.com/users/7626940077/profile" data-name="Roblox" data-icon="https://commons.wikimedia.org/wiki/Special:FilePath/Roblox_Icon_Transparent.png" aria-label="Roblox">
           <div class="icon-wrapper"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Roblox_Icon_Transparent.png" alt=""></div><span class="link-text">Roblox</span>
         </button>
-        <a class="link link-github item-visible" href="https://github.com/qvsf" data-name="GitHub" data-icon="https://cdn.simpleicons.org/github/ffffff" aria-label="GitHub">
-          <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="white" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.26c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.3 3.3-1.3.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg></div><span class="link-text">qvsf</span>
+        <a class="link link-github item-visible" href="https://github.com/qvsf" data-href="https://github.com/qvsf" data-name="GitHub" data-icon="https://cdn.simpleicons.org/github/000000" aria-label="GitHub @qvsf" title="github.com/qvsf">
+          <div class="icon-wrapper"><svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.26c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.74.08-.74 1.2.08 1.83 1.23 1.83 1.23 1.07 1.83 2.8 1.3 3.49.99.11-.77.42-1.3.76-1.6-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.17 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 0 6 0c2.29-1.55 3.3-1.3 3.3-1.3.66 1.65.24 2.87.12 3.17.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .3Z"/></svg></div><span class="link-text">@qvsf</span>
         </a>
         <button type="button" class="link link-discord item-visible" id="discordLinkBtn" data-href="https://discord.com/users/1547303503213367297" data-name="Discord" data-icon="https://cdn.simpleicons.org/discord/ffffff" aria-label="Discord">
           <div class="icon-wrapper"><img src="https://cdn.simpleicons.org/discord/ffffff" alt=""></div><span class="link-text">Discord</span>
@@ -2718,10 +2793,18 @@ body { scroll-padding-top: 0 !important; }
   </section>
 </div>
 
-<div class="xp-taskbar">
-  <div class="xp-start"><svg class="xp-windows-logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="#f25022" d="M1 4.5 14 2.7v12.1H1z"/><path fill="#7fba00" d="M16 2.4 31 0v14.8H16z"/><path fill="#00a4ef" d="M1 16.8h13v12.1L1 27z"/><path fill="#ffb900" d="M16 16.8h15V32l-15-2.1z"/></svg><b>start</b></div>
-  <div class="xp-taskbar-app">▣ &nbsp; risk</div>▣ &nbsp; risk</div>
-  <div class="xp-tray">12:07</div>
+<div class="xp-taskbar" role="navigation" aria-label="Windows XP taskbar">
+  <div class="xp-start" aria-label="Start">
+    <svg class="xp-windows-logo" viewBox="0 0 48 48" aria-hidden="true">
+      <path fill="#f25022" d="M3 9 21 6v16H3z"/>
+      <path fill="#7fba00" d="m24 5.5 21-3v19.5H24z"/>
+      <path fill="#00a4ef" d="M3 25h18v17L3 39z"/>
+      <path fill="#ffb900" d="m24 25 21-.1V46l-21-3z"/>
+    </svg><b>start</b>
+  </div>
+  <div class="xp-quick-launch" aria-label="Quick Launch"><span class="xp-show-desktop" title="Show desktop"></span><span class="xp-ie-icon" title="Internet Explorer">e</span></div>
+  <div class="xp-taskbar-app" aria-current="page"><span class="xp-app-icon">▣</span><span>risk</span></div>
+  <div class="xp-tray"><time id="taskbarClock" aria-label="Current local time">--:--</time></div>
 </div>
 
 <div class="gh-modal" id="ghModal">
@@ -3135,6 +3218,20 @@ window.setProfileEffect=renderEffect;
     requestAnimationFrame(returnToProfileTop);
     setTimeout(returnToProfileTop, 80);
   }, { once: true });
+})();
+</script>
+
+
+<script>
+(() => {
+  const clock = document.getElementById("taskbarClock");
+  if (!clock) return;
+  const formatter = new Intl.DateTimeFormat("it-IT", {
+    timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  });
+  const updateClock = () => { clock.textContent = formatter.format(new Date()); };
+  updateClock();
+  setInterval(updateClock, 1000);
 })();
 </script>
 
