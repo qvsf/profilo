@@ -2714,9 +2714,71 @@ body { padding-bottom:0 !important; }
 }
 .connections-section .link-github .link-text { color:#173c70 !important; }
 
+
+/* Early-2000s desktop UI: static beveled controls and classic blue chrome */
+html, body { font-family: Tahoma, Verdana, Arial, sans-serif !important; }
+#intro {
+  background:#000 !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+  display:grid !important; place-items:center !important; opacity:1;
+}
+.retro-loader-window {
+  width:min(340px,88vw); padding:3px; color:#111;
+  background:#d4d0c8; border:2px solid;
+  border-color:#fff #404040 #404040 #fff;
+  box-shadow:2px 2px 0 #000;
+  font:12px Tahoma,Verdana,sans-serif;
+}
+.retro-loader-title {
+  padding:6px 8px; color:#fff; font-weight:bold;
+  background:linear-gradient(90deg,#082b78,#2879d0);
+}
+.retro-loader-body { padding:18px 14px 14px; }
+.retro-loader-label { margin-bottom:12px; }
+.retro-progress {
+  height:17px; padding:2px; background:#fff;
+  border:2px inset #b8b8b8; overflow:hidden;
+}
+.retro-progress span {
+  display:block; height:100%; width:35%;
+  background:repeating-linear-gradient(90deg,#174aab 0 12px,#4c91df 12px 15px);
+  animation:retroLoad 1.15s steps(7,end) infinite;
+}
+.retro-loader-status { margin-top:10px; color:#444; font-size:11px; }
+@keyframes retroLoad { from{transform:translateX(-110%)} to{transform:translateX(300%)} }
+#intro.hidden { opacity:0 !important; visibility:hidden !important; transition:opacity .25s linear,visibility .25s linear !important; }
+#profileName { animation:none !important; }
+#profileName::after, .typing::after { display:none !important; content:none !important; }
+.profile-heart { display:none !important; }
+.xp-titlebar, .xp-close-only, #siteCloseButton { display:none !important; }
+.xp-taskbar { display:none !important; }
+.link, .link:hover, .link:active, .link:focus,
+.connections-section .socials-window-icons .link,
+.connections-section .socials-window-icons .link:hover,
+.card, .card:hover, .card:active, .music-card, .music-card:hover,
+#dcCard, #tgCard, #rbxCard, #discordPreviewCard {
+  transform:none !important; transition-property:background-color,border-color,color,box-shadow !important;
+  animation:none !important;
+}
+.card-glare, #cursorGlow, .cursor-glow { display:none !important; }
+.site-layout .card, .connections-section, .connections-section .link,
+.music-card, .gh-card, .dc-card, .tg-card, .rbx-card {
+  border-radius:0 !important; box-shadow:2px 2px 0 rgba(0,0,0,.2) !important;
+}
+.site-layout .card { border:2px solid #7f9db9 !important; }
+.connections-title {
+  background:linear-gradient(#3c83d8,#1553a8) !important;
+  border:2px outset #8eb6e8 !important;
+}
+.connections-section .socials-window-icons .link {
+  border:2px outset #b8c9dc !important; background:#f4f4f4 !important;
+}
+.connections-section .socials-window-icons .link:active {
+  border-style:inset !important; transform:none !important;
+}
+
 </style>
 
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#1553a8">
 <script>
 (function () {
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -2755,17 +2817,18 @@ body { padding-bottom:0 !important; }
 
 <div class="cursor-glow" id="cursorGlow"></div>
 
-<div id="intro">
-  <div class="enter-wrapper"><div class="enter-text" id="typeWrap">
-      <span class="typing" id="typing"></span>
+<div id="intro" aria-label="Loading">
+  <div class="retro-loader-window">
+    <div class="retro-loader-title">risk — Loading</div>
+    <div class="retro-loader-body">
+      <div class="retro-loader-label">Loading risk...</div>
+      <div class="retro-progress"><span></span></div>
+      <div class="retro-loader-status">Please wait</div>
     </div>
   </div>
 </div>
 
 <div class="site-layout">
-  <div class="xp-titlebar" aria-label="Window controls">
-    <button type="button" class="xp-close-only" id="siteCloseButton" aria-label="Close site" title="Close">×</button>
-  </div>
 <div class="card-wrapper">
   <main class="card " id="card" style="--app-y:0px;--icon-y:0px">
     <div class="card-glare" id="cardGlare"></div>
@@ -2774,7 +2837,6 @@ body { padding-bottom:0 !important; }
       <div class="sleek-profile-info">
         <div class="name-badge-wrapper">
           <h1 id="profileName"></h1>
-          <span class="profile-heart">&lt;3</span>
         </div>
         
       </div>
@@ -3129,7 +3191,7 @@ body { padding-bottom:0 !important; }
 
 </div>
 
-<script src="./script.js?v=20261211e"></script>
+<script src="./script.js?v=20261211f"></script>
 <script>
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -3145,7 +3207,7 @@ document.addEventListener("keydown", event => {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js?v=20261211d", {
+    navigator.serviceWorker.register("./sw.js?v=20261211e", {
       updateViaCache: "none"
     }).catch(() => {});
   });
@@ -3232,18 +3294,6 @@ window.setProfileEffect=renderEffect;
 
 
 
-<script>
-(() => {
-  const close = document.getElementById("siteCloseButton");
-  if (!close) return;
-  close.addEventListener("click", () => {
-    window.close();
-    setTimeout(() => {
-      if (!window.closed) window.location.replace("about:blank");
-    }, 120);
-  });
-})();
-</script>
 
 </body>
 </html>
