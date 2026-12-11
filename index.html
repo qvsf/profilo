@@ -2555,9 +2555,74 @@ body { padding-bottom: 62px !important; }
 }
 .connections-section .link-text { color:#173c70 !important; }
 
+
+/* Final profile identity, avatar geometry, icons and XP taskbar corrections */
+html { scroll-behavior: auto !important; }
+body { scroll-padding-top: 0 !important; }
+.avatar, .gh-avatar-wrap, .dc-avatar-wrap, .tg-avatar-wrap, .rbx-avatar-wrap,
+#pfpViewerImage, .gh-avatar-img, .dc-avatar-img, .tg-avatar-img,
+.rbx-avatar-img, .dc-activity-icon {
+  width: 92px; height: 92px; aspect-ratio: 1 / 1 !important;
+  border-radius: 8px !important; object-fit: cover;
+}
+.avatar { width: 86px; height: 86px; }
+.gh-avatar-wrap, .dc-avatar-wrap, .tg-avatar-wrap, .rbx-avatar-wrap { overflow: hidden; }
+.gh-avatar-img, .dc-avatar-img, .tg-avatar-img, .rbx-avatar-img {
+  width: 100% !important; height: 100% !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 6px !important; object-fit: cover !important;
+}
+#pfpViewerImage {
+  width: min(78vw, 360px) !important; height: min(78vw, 360px) !important;
+  aspect-ratio: 1 / 1 !important; border-radius: 10px !important; object-fit: cover !important;
+}
+.connections-section .icon-wrapper,
+.connections-section .icon-wrapper img,
+.connections-section .icon-wrapper svg {
+  width: 24px !important; height: 24px !important; aspect-ratio: 1 / 1 !important;
+  filter: brightness(0) !important; color: #000 !important; fill: #000 !important;
+}
+.connections-section .icon-wrapper svg path { fill: #000 !important; }
+.connections-section .icon-wrapper img { object-fit: contain !important; }
+.xp-taskbar {
+  left: 0 !important; right: 0 !important; bottom: 0 !important; height: 42px !important;
+  padding: 3px 4px 3px 0 !important; gap: 8px !important;
+  background: linear-gradient(180deg,#3b8df2 0%,#1763cf 14%,#0755c4 48%,#0646a7 52%,#2675d8 100%) !important;
+  border-top: 1px solid #7db6ff !important;
+}
+.xp-start {
+  height: 36px !important; min-width: 104px !important; margin-left: 0 !important;
+  padding: 0 14px 0 9px !important; border-radius: 0 17px 17px 0 !important;
+  background: linear-gradient(180deg,#8bd35a 0%,#55ad32 45%,#32851e 100%) !important;
+  border: 1px solid #236b16 !important;
+}
+.xp-windows-logo { width: 23px !important; height: 23px !important; flex: 0 0 23px; }
+.xp-start b { font: italic bold 16px Tahoma,sans-serif !important; }
+.xp-taskbar-app { flex: 1 1 auto !important; max-width: 360px !important; }
+.xp-tray { min-width: 72px !important; justify-content: center !important; }
+.site-layout .card, .site-layout .music-card, .connections-section .link,
+.gh-card, .dc-card, .tg-card, .rbx-card, .confirm-box,
+.gh-stat, .dc-activity-box, .rbx-section, .tg-section { border-radius: 8px !important; }
+.site-layout .card { border-radius: 9px !important; }
+
 </style>
 
   <meta name="theme-color" content="#000000">
+<script>
+(function () {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  function returnToProfileTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+  window.addEventListener("pageshow", returnToProfileTop);
+  window.addEventListener("load", function () {
+    returnToProfileTop();
+    requestAnimationFrame(returnToProfileTop);
+    setTimeout(returnToProfileTop, 80);
+  });
+})();
+</script>
+
 </head>
 
 <body>
@@ -2655,7 +2720,7 @@ body { padding-bottom: 62px !important; }
 
 <div class="xp-taskbar">
   <div class="xp-start"><svg class="xp-windows-logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="#f25022" d="M1 4.5 14 2.7v12.1H1z"/><path fill="#7fba00" d="M16 2.4 31 0v14.8H16z"/><path fill="#00a4ef" d="M1 16.8h13v12.1L1 27z"/><path fill="#ffb900" d="M16 16.8h15V32l-15-2.1z"/></svg><b>start</b></div>
-  <div class="xp-taskbar-app">▣ &nbsp; risk</div>
+  <div class="xp-taskbar-app">▣ &nbsp; risk</div>▣ &nbsp; risk</div>
   <div class="xp-tray">12:07</div>
 </div>
 
