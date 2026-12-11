@@ -2527,6 +2527,34 @@ body { padding-bottom: 62px !important; }
   .xp-taskbar-app { min-width: 0; flex: 1; }
 }
 
+
+/* Final requested refinements */
+.xp-start { min-width: 92px !important; }
+.xp-start-orb { display:none !important; }
+.xp-windows-logo { width:21px; height:21px; flex:0 0 21px; display:block; }
+.xp-titlebar .xp-window-title { text-transform:none; }
+.site-layout .avatar,
+.site-layout .avatar img,
+.gh-avatar-wrap,
+.gh-avatar-img,
+.pfp-viewer img,
+.tg-avatar,
+.dc-avatar,
+.rbx-avatar,
+[class*="avatar"] img {
+  border-radius: 0 !important;
+}
+.connections-section .icon-wrapper,
+.connections-section .icon-wrapper img,
+.connections-section .icon-wrapper svg {
+  border-radius: 0 !important;
+}
+.connections-section .icon-wrapper img,
+.connections-section .icon-wrapper svg {
+  filter: brightness(0) !important;
+}
+.connections-section .link-text { color:#173c70 !important; }
+
 </style>
 
   <meta name="theme-color" content="#000000">
@@ -2562,7 +2590,7 @@ body { padding-bottom: 62px !important; }
 <div class="site-layout">
   <div class="xp-titlebar">
     <span class="xp-title-icon">▣</span>
-    <span class="xp-window-title">qvsf - Profile</span>
+    <span class="xp-window-title">risk</span>
     <span class="xp-window-controls"><i>_</i><i>□</i><i>×</i></span>
   </div>
 <div class="card-wrapper">
@@ -2626,8 +2654,8 @@ body { padding-bottom: 62px !important; }
 </div>
 
 <div class="xp-taskbar">
-  <div class="xp-start"><span class="xp-start-orb">⊞</span><b>start</b></div>
-  <div class="xp-taskbar-app">▣ &nbsp; qvsf - Profile</div>
+  <div class="xp-start"><svg class="xp-windows-logo" viewBox="0 0 32 32" aria-hidden="true"><path fill="#f25022" d="M1 4.5 14 2.7v12.1H1z"/><path fill="#7fba00" d="M16 2.4 31 0v14.8H16z"/><path fill="#00a4ef" d="M1 16.8h13v12.1L1 27z"/><path fill="#ffb900" d="M16 16.8h15V32l-15-2.1z"/></svg><b>start</b></div>
+  <div class="xp-taskbar-app">▣ &nbsp; risk</div>
   <div class="xp-tray">12:07</div>
 </div>
 
@@ -2944,7 +2972,7 @@ body { padding-bottom: 62px !important; }
 
 </div>
 
-<script src="./script.js?v=20261211c"></script>
+<script src="./script.js?v=20261211d"></script>
 <script>
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
@@ -2960,7 +2988,7 @@ document.addEventListener("keydown", event => {
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js?v=20261211c", {
+    navigator.serviceWorker.register("./sw.js?v=20261211d", {
       updateViaCache: "none"
     }).catch(() => {});
   });
@@ -3026,6 +3054,22 @@ window.setProfileEffect=renderEffect;
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
   revealByScroll();
+})();
+</script>
+
+
+<script>
+(function () {
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; } catch (_) {}
+  function returnToProfileTop() {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+  window.addEventListener("pageshow", returnToProfileTop);
+  window.addEventListener("load", function () {
+    returnToProfileTop();
+    requestAnimationFrame(returnToProfileTop);
+    setTimeout(returnToProfileTop, 80);
+  }, { once: true });
 })();
 </script>
 
