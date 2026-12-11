@@ -2874,6 +2874,32 @@ body { padding:0 0 0 !important; overflow-x:hidden !important; }
   .connections-section .socials-window-icons { grid-template-columns:1fr !important; }
 }
 
+
+/* Social tabs stay blue in every interaction state (including mobile tap/focus). */
+.connections-section .socials-window-icons .link,
+.connections-section .socials-window-icons .link:link,
+.connections-section .socials-window-icons .link:visited,
+.connections-section .socials-window-icons .link:hover,
+.connections-section .socials-window-icons .link:focus,
+.connections-section .socials-window-icons .link:focus-visible,
+.connections-section .socials-window-icons .link:active,
+.connections-section .socials-window-icons .link.social-unlocked,
+.connections-section .socials-window-icons .link.social-unlocked:hover,
+.connections-section .socials-window-icons .link.social-unlocked:active {
+  color:#f0f7ff !important;
+  background:linear-gradient(180deg,#3985d4 0%,#205c9f 100%) !important;
+  border-color:#78a8d7 !important;
+  box-shadow:inset 1px 1px rgba(255,255,255,.17),1px 2px 3px rgba(0,0,0,.25) !important;
+  transform:none !important;
+  filter:none !important;
+  -webkit-tap-highlight-color:rgba(70,145,220,.25) !important;
+}
+.connections-section .socials-window-icons .link-text,
+.connections-section .socials-window-icons .link:hover .link-text,
+.connections-section .socials-window-icons .link:active .link-text {
+  color:#fff !important;
+}
+
 </style>
 
   <meta name="theme-color" content="#1553a8">
