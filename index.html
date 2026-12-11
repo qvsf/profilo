@@ -2954,6 +2954,18 @@ body { padding:0 0 0 !important; overflow-x:hidden !important; }
   }
 }
 
+
+/* Desktop cursor reliability: use the native OS cursor everywhere. */
+*, *::before, *::after {
+  cursor:auto !important;
+}
+a, button, [role="button"], .link, .rbx-modal-close,
+.gh-modal-close, .dc-modal-close, .tg-modal-close,
+input[type="range"], label, select {
+  cursor:pointer !important;
+}
+input, textarea { cursor:text !important; }
+
 </style>
 
   <meta name="theme-color" content="#1553a8">
