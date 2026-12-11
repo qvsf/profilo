@@ -1,4 +1,4 @@
-const CACHE_NAME = "risk-site-v3";
+const CACHE_NAME = "risk-site-v4";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
