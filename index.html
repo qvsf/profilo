@@ -2966,6 +2966,40 @@ input[type="range"], label, select {
 }
 input, textarea { cursor:text !important; }
 
+
+/* Consistent native arrow cursor: never hide it or switch to a hand. */
+html, body, *, *::before, *::after,
+a, a:hover, a:focus, a:active,
+button, button:hover, button:focus, button:active,
+[role="button"], .link, .link:hover, .link:focus, .link:active,
+.rbx-modal button, .rbx-modal button:hover,
+.rbx-modal-close, .gh-modal-close, .dc-modal-close, .tg-modal-close,
+.pfp-viewer-close, .socials-window-close,
+.xp-close-only, #siteCloseButton {
+  cursor:default !important;
+}
+* { -webkit-user-select:none !important; user-select:none !important; }
+input, textarea, [contenteditable="true"] {
+  -webkit-user-select:text !important; user-select:text !important;
+}
+/* Close X controls are true squares and the glyph cannot be selected/copied. */
+.gh-modal-close, .dc-modal-close, .tg-modal-close, .rbx-modal-close,
+.pfp-viewer-close, .socials-window-close, .xp-close-only, #siteCloseButton {
+  display:grid !important;
+  place-items:center !important;
+  box-sizing:border-box !important;
+  width:42px !important; height:42px !important;
+  min-width:42px !important; min-height:42px !important;
+  max-width:42px !important; max-height:42px !important;
+  aspect-ratio:1 / 1 !important;
+  padding:0 !important;
+  line-height:1 !important;
+  white-space:nowrap !important;
+  overflow:hidden !important;
+  flex:0 0 42px !important;
+  -webkit-user-select:none !important; user-select:none !important;
+}
+
 </style>
 
   <meta name="theme-color" content="#1553a8">
