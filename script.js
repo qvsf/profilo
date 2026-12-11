@@ -1343,7 +1343,7 @@ async function q166Core() {
   try {
     const q167jfiei =
       await fetch(
-        "https://api.github.com/users/qvsf",
+        "https://api.github.com/users/qvsf?cache_bust=20261211e",
         {
           cache: "no-store",
           headers: {
@@ -1366,10 +1366,7 @@ async function q166Core() {
         q168jfiei.avatar_url;
     }
 
-    q159jfiei.textContent =
-      q168jfiei.login
-        ? `@${q168jfiei.login}`
-        : "@qvsf";
+    q159jfiei.textContent = "@qvsf";
 
     q160jfiei.textContent = "";
 
@@ -1449,24 +1446,10 @@ if (q154jfiei) {
 }
 
 if (q164jfiei) {
-  q164jfiei.addEventListener(
-    "click",
-    () => {
-      q154jfiei.classList.remove(
-        "visible"
-      );
-
-      q129Core(
-        q153jfiei,
-        "GitHub",
-        q165jfiei
-          ? q165jfiei.getAttribute(
-              "data-icon"
-            )
-          : ""
-      );
-    }
-  );
+  q164jfiei.addEventListener("click", () => {
+    q154jfiei.classList.remove("visible");
+    window.location.href = "https://github.com/qvsf";
+  });
 }
 
 if (q157jfiei) {
