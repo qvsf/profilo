@@ -184,18 +184,17 @@ let xqjfjf = false;
 let jfjvbe = false;
 
 function q116Core() {
-  if (!jfjfCore || !skibidiCore) {
-    return;
-  }
+  const title = document.querySelector(".retro-loader-title");
+  const label = document.querySelector(".retro-loader-label");
+  if (title) title.textContent = "Profile";
+  if (label) label.textContent = "Loading profile…";
 
-  fifjei = 0;
-  jfjvbe = false;
-  skibidiCore.textContent = "";
-  jfjfCore.classList.add("visible");
-
+  // The retro loader is standalone now; no typing elements are required.
+  // Always finish loading and reveal the profile after a short delay.
+  jfjvbe = true;
   setTimeout(() => {
-    q117Core();
-  }, 120);
+    if (!xqjfjf) q123Core();
+  }, 1100);
 }
 
 function q117Core() {
