@@ -1,4 +1,4 @@
-const CACHE_NAME = "risk-site-v1";
+const CACHE_NAME = "risk-site-v2";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
@@ -24,7 +24,7 @@ self.addEventListener("fetch", event => {
   }
 
   const pathname = new URL(request.url).pathname.toLowerCase();
-  if (/\.(mp4|mov|webm)$/.test(pathname)) {
+  if (/\.(mp3|mp4|mov|webm)$/.test(pathname)) {
     return;
   }
 
